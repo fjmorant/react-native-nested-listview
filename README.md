@@ -211,8 +211,8 @@ objects, a performance case, `listProps` and a Redux integration.
 | 1.1.0       | 57       | 0.86.3       | 1.0.0   |
 
 ```
-git clone https://github.com/fjmorant/-react-native-nested-listview-examples-expo
-cd -react-native-nested-listview-examples-expo
+git clone https://github.com/fjmorant/-react-native-nested-listview-examples-expo nested-listview-examples
+cd nested-listview-examples
 npm install && npm start
 ```
 
