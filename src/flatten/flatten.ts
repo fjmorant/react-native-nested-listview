@@ -114,7 +114,10 @@ const rowId = (
 
   frame.usedKeys.add(key);
 
-  return frame.parentId === '' ? key : `${frame.parentId}/${key}`;
+  // Escape path separators and keep empty keys distinct from the root.
+  const segment =
+    key === '' ? '~2' : key.replace(/~/g, '~0').replace(/\//g, '~1');
+  return frame.parentId === '' ? segment : `${frame.parentId}/${segment}`;
 };
 
 /**
