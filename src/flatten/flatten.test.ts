@@ -204,6 +204,30 @@ describe('flattenTree', () => {
     expect(rows.map((row) => row.id)).toEqual(['a', 'a/one', 'b', 'b/one']);
   });
 
+  test('keeps key path separators distinct from nested paths', () => {
+    const { rows, ids } = flattenTree({
+      data: [
+        { id: 'a', items: [{ id: 'b' }] },
+        { id: 'a/b' },
+        { id: 'a~1b' },
+        { id: '', items: [{ id: 'b' }] },
+        { id: 'b' },
+      ],
+      isExpanded: allExpanded,
+    });
+
+    expect(rows.map((row) => row.node.id)).toEqual([
+      'a',
+      'b',
+      'a/b',
+      'a~1b',
+      '',
+      'b',
+      'b',
+    ]);
+    expect(ids.size).toBe(rows.length);
+  });
+
   test('lets keyExtractor decide identity', () => {
     const data = [{ title: 'a' }, { title: 'b' }];
     const { rows } = flattenTree({
