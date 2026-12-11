@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+### Fixed
+
+- Nodes whose key contains `/` no longer share an id with a nested node (a
+  top-level `a/b` and the child `b` of `a`), and the children of a node keyed
+  `''` no longer collide with top-level nodes. Expanding one of these rows used
+  to expand the other. The `_internalId` of a node whose key contains `/` or
+  `~`, or is empty, changes as a result. (#537)
+- The README's commands for cloning the Expo examples now work in Bash. (#538)
+
 ## 1.0.0
 
 First stable release. Semver rule 5: *version 1.0.0 defines the public API* —
